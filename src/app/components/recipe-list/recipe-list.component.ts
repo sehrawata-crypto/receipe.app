@@ -16,6 +16,13 @@ export class RecipeListComponent implements OnInit {
   constructor(private recipeService: RecipeService) {}
 
   ngOnInit(): void {
-    this.recipes = this.recipeService.getRecipes();
+    this.recipeService.getRecipes().subscribe({
+      next: (response) => {
+        this.recipes = response.recipes;
+      },
+      error: (err) => {
+        console.error('Failed to fetch recipes:', err);
+      }
+    });
   }
 }
