@@ -1,0 +1,23 @@
+<!-- recipe.component.html -->
+<div class="card h-100">
+  <img [src]="recipe.image" class="card-img-top" [alt]="recipe.name" style="height: 200px; object-fit: cover;">
+  <div class="card-body">
+    <h5 class="card-title">{{ recipe.name }}</h5>
+    <p class="card-text">
+      <span class="badge bg-secondary me-1">{{ recipe.cuisine }}</span>
+      <span class="badge bg-success">{{ recipe.difficulty }}</span>
+    </p>
+    <p class="card-text">
+      <small>⏱ Prep: {{ recipe.prepTimeMinutes }} min | Cook: {{ recipe.cookTimeMinutes }} min</small>
+    </p>
+    <p class="card-text">
+      <small>🍽 Servings: {{ recipe.servings }} | 🔥 {{ recipe.caloriesPerServing }} cal</small>
+    </p>
+    <p class="card-text">
+      <small>⭐ {{ recipe.rating }} ({{ recipe.reviewCount }} reviews)</small>
+    </p>
+    <p class="card-text">
+      <strong>Ingredients:</strong> {{ recipe.ingredients.join(', ') }}
+    </p>
+  </div>
+</div>
